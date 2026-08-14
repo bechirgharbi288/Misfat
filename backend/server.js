@@ -7,6 +7,7 @@ import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import produitRoutes from "./routes/produitRoutes.js";
 import mouvementRoutes from "./routes/mouvementRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 
 dotenv.config();
 
@@ -18,7 +19,7 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ message: "API Gestion des Stocks - Misfat (MySQL/WAMP)" });
 });
-
+app.use("/api/users",userRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/produits", produitRoutes);
 app.use("/api/mouvements", mouvementRoutes);

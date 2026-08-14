@@ -6,6 +6,7 @@ import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Produits from "./pages/Produits.jsx";
 import Mouvements from "./pages/Mouvements.jsx";
+import Users from "./pages/Users.jsx";
 
 function Layout({ children }) {
   return (
@@ -52,6 +53,17 @@ export default function App() {
           </PrivateRoute>
         }
       />
+      <Route
+        path="/users"
+        element={
+          <PrivateRoute>
+            <Layout>
+              <Users />
+            </Layout>
+          </PrivateRoute>
+        }
+      />
     </Routes>
+    
   );
 }
